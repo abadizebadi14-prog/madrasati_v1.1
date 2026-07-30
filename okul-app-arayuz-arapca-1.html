@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تطبيق المدرسة — نموذج الواجهة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B2340;
+    --ink-2:#2A3358;
+    --brass:#C9A24B;
+    --brass-light:#E8D9AE;
+    --parchment:#F7F5EF;
+    --card:#FFFFFF;
+    --sage:#4F7D6C;
+    --sage-bg:#E7F1EC;
+    --terracotta:#B4533D;
+    --terracotta-bg:#F7E7E2;
+    --muted:#7A7F94;
+    --line:#E7E5DD;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Tajawal', sans-serif;
+    background:linear-gradient(180deg,#EDEAE0,#DAD6C8);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:28px 12px 60px;
+    color:var(--ink);
+  }
+  .intro{max-width:420px;text-align:center;margin-bottom:20px;}
+  .intro .eyebrow{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--brass);font-weight:700;}
+  .intro h1{font-family:'Cairo', sans-serif;font-size:26px;font-weight:800;margin:6px 0 4px;}
+  .intro p{font-size:13.5px;color:var(--muted);margin:0;}
+
+  .tabbar{display:flex;gap:6px;background:rgba(27,35,64,0.08);padding:5px;border-radius:999px;margin-bottom:22px;flex-wrap:wrap;justify-content:center;max-width:440px;}
+  .tabbar button{border:none;background:transparent;padding:8px 14px;font-family:'Tajawal',sans-serif;font-size:12.5px;font-weight:700;border-radius:999px;color:var(--ink-2);cursor:pointer;transition:all .2s ease;}
+  .tabbar button.active{background:var(--ink);color:var(--brass-light);}
+
+  .phone{width:360px;height:740px;background:var(--parchment);border-radius:44px;border:10px solid var(--ink);box-shadow:0 30px 60px -20px rgba(27,35,64,0.5), 0 0 0 1px rgba(0,0,0,0.05);overflow:hidden;position:relative;}
+  .notch{position:absolute;top:0; left:50%;transform:translateX(-50%);width:130px; height:22px;background:var(--ink);border-radius:0 0 16px 16px;z-index:20;}
+  .screen{display:none;height:100%;overflow-y:auto;padding-bottom:70px;}
+  .screen.active{display:block;}
+  .screen::-webkit-scrollbar{display:none;}
+
+  .statusbar{height:40px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 22px 6px;font-size:11px;font-weight:700;color:var(--ink);direction:ltr;}
+
+  .login-hero{background:var(--ink);padding:26px 24px 34px;border-radius:0 0 28px 28px;color:var(--brass-light);position:relative;overflow:hidden;}
+  .login-hero:after{content:"";position:absolute; left:-40px; top:-40px;width:160px;height:160px;border:1px solid rgba(232,217,174,0.25);border-radius:50%;}
+  .crest{width:46px;height:46px;border:1.5px solid var(--brass);border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Cairo',sans-serif;font-weight:800;font-size:16px;color:var(--brass);margin-bottom:14px;}
+  .login-hero h2{font-family:'Cairo',sans-serif;font-size:22px;font-weight:800;margin:0 0 4px;}
+  .login-hero p{font-size:12.5px;color:#B9BEDA;margin:0;}
+  .role-list{padding:22px;}
+  .role-eyebrow{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:10px;}
+  .role-card{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;}
+  .role-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+  .role-icon.veli{background:var(--sage-bg);}
+  .role-icon.ogretmen{background:var(--brass-light);}
+  .role-icon.yonetici{background:var(--terracotta-bg);}
+  .role-text b{display:block;font-size:13.5px;}
+  .role-text span{font-size:11.5px;color:var(--muted);}
+  .role-card .chev{margin-right:auto;color:var(--muted);font-size:14px;}
+
+  .topbar{padding:18px 20px 14px;display:flex;justify-content:space-between;align-items:flex-start;}
+  .topbar .greet .eyebrow{font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);font-weight:700;}
+  .topbar .greet h3{font-family:'Cairo',sans-serif;font-size:19px;margin:2px 0 0;font-weight:800;}
+  .bell{width:34px;height:34px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;font-size:14px;}
+  .bell:after{content:"";position:absolute;top:6px;left:7px;width:6px;height:6px;border-radius:50%;background:var(--terracotta);}
+
+  .attendance-strip{margin:0 20px 16px;background:var(--ink);border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:14px;color:#fff;}
+  .attendance-strip .dot{width:44px;height:44px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .attendance-strip .info b{display:block;font-size:13.5px;font-family:'Cairo',sans-serif;font-weight:700;}
+  .attendance-strip .info span{font-size:11px;color:#B9BEDA;direction:ltr;display:inline-block;}
+
+  .section-label{padding:0 20px;font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:10px;}
+
+  .grade-row{display:flex;gap:10px;padding:0 20px;overflow-x:auto;margin-bottom:20px;}
+  .grade-card{min-width:100px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;flex-shrink:0;}
+  .grade-card .subj{font-size:11.5px;color:var(--muted);font-weight:700;}
+  .grade-card .val{font-family:'Cairo',sans-serif;font-size:22px;font-weight:800;margin-top:4px;}
+  .grade-card .val.up{color:var(--sage);}
+
+  .list-item{display:flex;gap:12px;align-items:flex-start;padding:12px 20px;border-bottom:1px solid var(--line);}
+  .list-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+  .list-icon.msg{background:var(--brass-light);}
+  .list-icon.note{background:var(--sage-bg);}
+  .list-icon.warn{background:var(--terracotta-bg);}
+  .list-text b{font-size:13px;display:block;}
+  .list-text span{font-size:11.5px;color:var(--muted);}
+  .list-time{margin-right:auto;font-size:10.5px;color:var(--muted);white-space:nowrap;}
+
+  .teacher-header{background:linear-gradient(135deg,var(--ink),#2E3A66);padding:22px 20px 26px;border-radius:0 0 26px 26px;color:#fff;}
+  .teacher-header .row{display:flex;justify-content:space-between;align-items:center;}
+  .avatar{width:44px;height:44px;border-radius:50%;background:var(--brass);display:flex;align-items:center;justify-content:center;font-family:'Cairo',sans-serif;font-weight:800;color:var(--ink);}
+  .teacher-header h3{font-family:'Cairo',sans-serif;font-size:18px;margin:14px 0 2px;font-weight:800;}
+  .teacher-header p{font-size:11.5px;color:#B9BEDA;margin:0;}
+
+  .quick-actions{display:flex;gap:10px;padding:16px 20px;overflow-x:auto;}
+  .qa{min-width:84px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;flex-shrink:0;}
+  .qa .ic{font-size:18px;margin-bottom:6px;}
+  .qa span{font-size:10.5px;font-weight:700;color:var(--ink-2);}
+
+  .roster-item{display:flex;align-items:center;gap:10px;padding:10px 20px;}
+  .roster-avatar{width:30px;height:30px;border-radius:50%;background:var(--sage-bg);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--sage);}
+  .roster-name{font-size:13px;font-weight:700;flex:1;}
+  .status-pill{font-size:10px;font-weight:700;padding:4px 9px;border-radius:999px;}
+  .status-pill.present{background:var(--sage-bg);color:var(--sage);}
+  .status-pill.absent{background:var(--terracotta-bg);color:var(--terracotta);}
+
+  .group-card{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);}
+  .group-badge{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+  .group-badge.school{background:var(--ink);color:var(--brass-light);}
+  .group-badge.class{background:var(--brass-light);color:var(--ink);}
+  .group-badge.dm{background:var(--sage-bg);color:var(--sage);}
+  .group-text{flex:1;min-width:0;}
+  .group-text b{font-size:13.5px;display:block;}
+  .group-text .preview{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:190px;}
+  .group-meta{text-align:left;flex-shrink:0;}
+  .group-meta .time{font-size:10px;color:var(--muted);display:block;margin-bottom:4px;}
+  .badge-count{background:var(--terracotta);color:#fff;font-size:9.5px;font-weight:700;border-radius:999px;padding:2px 6px;display:inline-block;}
+  .telegram-tag{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;color:#2AABEE;background:#E7F5FE;padding:2px 7px;border-radius:999px;margin-top:3px;}
+
+  /* Admin */
+  .admin-tabs{display:flex;gap:6px;background:#00000010;border-radius:999px;padding:4px;margin:0 20px 16px;}
+  .admin-tab{flex:1;text-align:center;padding:8px;border-radius:999px;font-size:11px;font-weight:700;color:var(--ink-2);}
+  .admin-tab.active{background:var(--ink);color:var(--brass-light);}
+  .form-card{margin:0 20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;}
+  .form-label{font-size:11px;font-weight:700;color:var(--ink-2);margin-bottom:6px;display:block;}
+  .form-input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;margin-bottom:12px;background:#fff;font-family:'Tajawal',sans-serif;}
+  .form-btn{width:100%;background:var(--ink);color:var(--brass-light);border:none;border-radius:12px;padding:12px;font-weight:700;font-size:13px;}
+  .code-result{margin-top:16px;text-align:center;padding:16px;border:1px dashed var(--brass);border-radius:14px;}
+  .code-result .lbl{font-size:11px;color:var(--muted);margin-bottom:6px;}
+  .code-result .code{font-family:'Cairo',sans-serif;font-size:28px;font-weight:800;letter-spacing:8px;color:var(--ink);direction:ltr;}
+
+  .bottomnav{position:absolute;bottom:0;left:0;right:0;height:64px;background:var(--card);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;}
+  .navitem{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;font-weight:700;color:var(--muted);}
+  .navitem.active{color:var(--ink);}
+  .navitem .ic{font-size:16px;}
+
+  .fab{position:absolute;bottom:78px; left:20px;width:48px;height:48px;border-radius:50%;background:var(--brass);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 8px 20px -6px rgba(201,162,75,0.6);}
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <div class="eyebrow">نموذج الواجهة</div>
+  <h1>تطبيق المدرسة</h1>
+  <p>تنقل بين شاشات ولي الأمر والمعلم والإدارة والرسائل من خلال الأزرار أدناه.</p>
+</div>
+
+<div class="tabbar">
+  <button class="active" data-tab="login">تسجيل الدخول</button>
+  <button data-tab="parent">ولي الأمر</button>
+  <button data-tab="teacher">المعلم</button>
+  <button data-tab="groups">الرسائل</button>
+  <button data-tab="admin">الإدارة</button>
+</div>
+
+<div class="phone">
+  <div class="notch"></div>
+
+  <!-- LOGIN -->
+  <div class="screen active" id="login">
+    <div class="statusbar"><span>9:41</span><span>●●●● Wi-Fi 100%</span></div>
+    <div class="login-hero">
+      <div class="crest">آف</div>
+      <h2>أكاديمية آفاق</h2>
+      <p>منصة مشتركة لأولياء الأمور والمعلمين والإدارة</p>
+    </div>
+    <div class="role-list">
+      <div class="role-eyebrow">اختر دورك</div>
+      <div class="role-card">
+        <div class="role-icon veli">👪</div>
+        <div class="role-text"><b>دخول ولي الأمر</b><span>متابعة الحضور والدرجات والرسائل</span></div>
+        <div class="chev">‹</div>
+      </div>
+      <div class="role-card">
+        <div class="role-icon ogretmen">🍎</div>
+        <div class="role-text"><b>دخول المعلم</b><span>تسجيل الحضور، إدخال الدرجات، نشر الإعلانات</span></div>
+        <div class="chev">‹</div>
+      </div>
+      <div class="role-card">
+        <div class="role-icon yonetici">🏛️</div>
+        <div class="role-text"><b>إدارة المدرسة</b><span>الإعلانات العامة وإدارة المستخدمين</span></div>
+        <div class="chev">‹</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARENT -->
+  <div class="screen" id="parent">
+    <div class="statusbar"><span>9:41</span><span>●●●● Wi-Fi 100%</span></div>
+    <div class="topbar">
+      <div class="greet"><div class="eyebrow">مرحباً</div><h3>أحمد</h3></div>
+      <div class="bell">🔔</div>
+    </div>
+
+    <div class="attendance-strip">
+      <div class="dot">✓</div>
+      <div class="info"><b>دخل إيليف اليوم إلى المدرسة</b><span>08:47 · عبر البطاقة الذكية · صف ٤-أ</span></div>
+    </div>
+
+    <div class="section-label">آخر الدرجات</div>
+    <div class="grade-row">
+      <div class="grade-card"><div class="subj">الرياضيات</div><div class="val up">92</div></div>
+      <div class="grade-card"><div class="subj">اللغة العربية</div><div class="val">85</div></div>
+      <div class="grade-card"><div class="subj">العلوم</div><div class="val up">96</div></div>
+      <div class="grade-card"><div class="subj">الإنجليزية</div><div class="val">78</div></div>
+    </div>
+
+    <div class="section-label">الإشعارات</div>
+    <div class="list-item">
+      <div class="list-icon note">📘</div>
+      <div class="list-text"><b>تمت إضافة درجة جديدة</b><span>العلوم — تقرير التجربة: 96</span></div>
+      <div class="list-time">قبل ٢س</div>
+    </div>
+    <div class="list-item">
+      <div class="list-icon msg">💬</div>
+      <div class="list-text"><b>مجموعة صف ٤-أ</b><span>اجتماع أولياء الأمور غداً الساعة ٥:٠٠</span></div>
+      <div class="list-time">قبل ٥س</div>
+    </div>
+    <div class="list-item">
+      <div class="list-icon warn">⚠️</div>
+      <div class="list-text"><b>تنبيه غياب</b><span>غياب حصة واحدة الأسبوع الماضي — الإنجليزية</span></div>
+      <div class="list-time">قبل يوم</div>
+    </div>
+
+    <div class="bottomnav">
+      <div class="navitem active"><span class="ic">🏠</span>الرئيسية</div>
+      <div class="navitem"><span class="ic">📊</span>الدرجات</div>
+      <div class="navitem"><span class="ic">💬</span>الرسائل</div>
+      <div class="navitem"><span class="ic">👤</span>الملف الشخصي</div>
+    </div>
+  </div>
+
+  <!-- TEACHER -->
+  <div class="screen" id="teacher">
+    <div class="statusbar" style="color:#fff;"><span>9:41</span><span>●●●● Wi-Fi 100%</span></div>
+    <div class="teacher-header">
+      <div class="row">
+        <div class="avatar">سه</div>
+        <div class="bell" style="background:rgba(255,255,255,0.12);border:none;color:#fff;">🔔</div>
+      </div>
+      <h3>الأستاذة سينا</h3>
+      <p>العلوم · صف ٤-أ</p>
+    </div>
+
+    <div class="quick-actions">
+      <div class="qa"><div class="ic">✅</div><span>تسجيل الحضور</span></div>
+      <div class="qa"><div class="ic">✏️</div><span>إدخال درجة</span></div>
+      <div class="qa"><div class="ic">📎</div><span>إرسال واجب</span></div>
+      <div class="qa"><div class="ic">📣</div><span>إعلان</span></div>
+    </div>
+
+    <div class="section-label">قائمة الصف اليوم</div>
+    <div class="roster-item"><div class="status-pill present">حاضر 08:47</div><div class="roster-name">إيليف أيدين</div><div class="roster-avatar">إأ</div></div>
+    <div class="roster-item"><div class="status-pill present">حاضر 08:51</div><div class="roster-name">برك كايا</div><div class="roster-avatar">بك</div></div>
+    <div class="roster-item"><div class="status-pill absent">غائب</div><div class="roster-name">ميرا يلدز</div><div class="roster-avatar">مي</div></div>
+    <div class="roster-item"><div class="status-pill present">حاضر 08:44</div><div class="roster-name">جم تان</div><div class="roster-avatar">جت</div></div>
+
+    <div class="section-label" style="margin-top:14px;">المستندات المشتركة</div>
+    <div class="list-item">
+      <div class="list-icon note">📄</div>
+      <div class="list-text"><b>تقرير التجربة.pdf</b><span>تم الرفع اليوم</span></div>
+      <div class="list-time">‹</div>
+    </div>
+
+    <div class="fab">＋</div>
+    <div class="bottomnav">
+      <div class="navitem active"><span class="ic">🏠</span>اللوحة</div>
+      <div class="navitem"><span class="ic">👥</span>صفوفي</div>
+      <div class="navitem"><span class="ic">💬</span>الرسائل</div>
+      <div class="navitem"><span class="ic">👤</span>الملف الشخصي</div>
+    </div>
+  </div>
+
+  <!-- MESSAGING -->
+  <div class="screen" id="groups">
+    <div class="statusbar"><span>9:41</span><span>●●●● Wi-Fi 100%</span></div>
+    <div class="topbar"><div class="greet"><div class="eyebrow">الرسائل</div><h3>المجموعات</h3></div><div class="bell">🔍</div></div>
+
+    <div class="group-card">
+      <div class="group-badge school">🏛️</div>
+      <div class="group-text"><b>الإعلان العام للمدرسة</b><span class="preview">غداً عطلة بسبب الثلوج، المدرسة مغلقة.</span><span class="telegram-tag">✈ وصل عبر تيليجرام</span></div>
+      <div class="group-meta"><span class="time">08:12</span><span class="badge-count">3</span></div>
+    </div>
+    <div class="group-card">
+      <div class="group-badge class">4A</div>
+      <div class="group-text"><b>مجموعة صف ٤-أ</b><span class="preview">الأستاذة سينا: اجتماع أولياء الأمور غداً الساعة ٥:٠٠</span></div>
+      <div class="group-meta"><span class="time">أمس</span><span class="badge-count">1</span></div>
+    </div>
+    <div class="group-card">
+      <div class="group-badge dm">سه</div>
+      <div class="group-text"><b>الأستاذة سينا (العلوم)</b><span class="preview">تقرير التجربة لإيليف كان رائعاً 👏</span></div>
+      <div class="group-meta"><span class="time">أمس</span></div>
+    </div>
+    <div class="group-card">
+      <div class="group-badge class" style="background:var(--sage-bg);color:var(--sage);">3B</div>
+      <div class="group-text"><b>مجموعة صف ٣-ب</b><span class="preview">الأستاذ علي: لا تنسوا إحضار الكتاب غداً</span></div>
+      <div class="group-meta"><span class="time">قبل يومين</span></div>
+    </div>
+    <div class="group-card">
+      <div class="group-badge dm">إد</div>
+      <div class="group-text"><b>إدارة المدرسة</b><span class="preview">آخر موعد لتجديد أوراق التسجيل ١٥ سبتمبر</span></div>
+      <div class="group-meta"><span class="time">قبل ٣ أيام</span></div>
+    </div>
+
+    <div class="fab">✏️</div>
+    <div class="bottomnav">
+      <div class="navitem"><span class="ic">🏠</span>الرئيسية</div>
+      <div class="navitem"><span class="ic">📊</span>الدرجات</div>
+      <div class="navitem active"><span class="ic">💬</span>الرسائل</div>
+      <div class="navitem"><span class="ic">👤</span>الملف الشخصي</div>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="screen" id="admin">
+    <div class="statusbar"><span>9:41</span><span>●●●● Wi-Fi 100%</span></div>
+    <div class="topbar"><div class="greet"><div class="eyebrow">لوحة التحكم</div><h3>الإدارة</h3></div><div class="bell">⚙️</div></div>
+
+    <div class="admin-tabs">
+      <div class="admin-tab active">طالب جديد</div>
+      <div class="admin-tab">رمز إضافي</div>
+      <div class="admin-tab">رمز معلم</div>
+    </div>
+
+    <div class="form-card">
+      <label class="form-label">اسم الطالب</label>
+      <input class="form-input" value="إيليف أيدين" readonly>
+      <label class="form-label">الصف (classId)</label>
+      <input class="form-input" value="class_4A" readonly>
+      <button class="form-btn">إنشاء الطالب والرمز</button>
+
+      <div class="code-result">
+        <div class="lbl">الرمز الخاص بـ إيليف أيدين</div>
+        <div class="code">482913</div>
+      </div>
+    </div>
+
+    <div class="bottomnav">
+      <div class="navitem"><span class="ic">🏠</span>الرئيسية</div>
+      <div class="navitem"><span class="ic">👥</span>المستخدمون</div>
+      <div class="navitem active"><span class="ic">⚙️</span>الإدارة</div>
+      <div class="navitem"><span class="ic">👤</span>الملف الشخصي</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tabbar button');
+  const screens = document.querySelectorAll('.screen');
+  tabs.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      tabs.forEach(b=>b.classList.remove('active'));
+      screens.forEach(s=>s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
